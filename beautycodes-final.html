@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جلو أب - متجر الجمال الأنثوي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --primary-pink: #FF69B4;
+      --light-pink: #FFB6D9;
+      --soft-pink: #FFE4E1;
+      --white: #FFFFFF;
+      --dark-pink: #C71585;
+      --gold: #FFD700;
+      --light-gray: #F5F5F5;
+      --text-dark: #333333;
+      --text-light: #666666;
+      --shadow-soft: 0 8px 24px rgba(255, 105, 180, 0.15);
+      --shadow-medium: 0 12px 32px rgba(255, 105, 180, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ──────────── LANGUAGE BAR ──────────── */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--soft-pink), var(--light-pink));
+      border-bottom: 2px solid var(--primary-pink);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+    }
+
+    .lang-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dark-pink);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .lang-btn {
+      background: var(--white);
+      border: 2px solid var(--primary-pink);
+      border-radius: 25px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-pink);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary-pink);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ──────────── HEADER ──────────── */
+    header {
+      background: linear-gradient(135deg, var(--soft-pink) 0%, var(--light-pink) 100%);
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(199, 21, 133, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -80px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    .logo-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: var(--white);
+      box-shadow: var(--shadow-medium);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 8vw, 48px);
+      font-weight: 700;
+      color: var(--primary-pink);
+      letter-spacing: 2px;
+    }
+
+    .logo-text span {
+      color: var(--dark-pink);
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--dark-pink);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-message {
+      font-size: 16px;
+      color: var(--text-dark);
+      font-weight: 500;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-button-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      color: var(--white);
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-soft);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    /* ──────────── SECTION HEAD ──────────── */
+    .section-head {
+      text-align: center;
+      padding: 60px 24px 40px;
+      position: relative;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 6vw, 42px);
+      font-weight: 700;
+      color: var(--primary-pink);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-pink), transparent);
+    }
+
+    .divider::after {
+      background: linear-gradient(90deg, transparent, var(--primary-pink));
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--primary-pink);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+    }
+
+    /* ──────────── TREND TAGS ──────────── */
+    .trend-tags {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 24px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .trend-tag {
+      background: var(--soft-pink);
+      color: var(--dark-pink);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .trend-tag:hover,
+    .trend-tag.active {
+      background: var(--primary-pink);
+      color: var(--white);
+      transform: scale(1.05);
+    }
+
+    /* ──────────── PRODUCTS GRID ──────────── */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ──────────── CARD ──────────── */
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid var(--soft-pink);
+      transition: all 0.4s cubic-bezier(0.22, 0.68, 0, 1.2);
+      animation: slideUp 0.6s ease-out both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: var(--shadow-medium);
+      border-color: var(--primary-pink);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--soft-pink), var(--light-pink));
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.1);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    }
+
+    .card-body {
+      padding: 28px 24px;
+    }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary-pink);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .pricing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .price-old {
+      font-size: 16px;
+      color: var(--text-light);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    .price-new {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-pink);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .discount-tag {
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-cta {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-soft);
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    /* ──────────── FOOTER ──────────── */
+    footer {
+      background: linear-gradient(135deg, var(--soft-pink), var(--light-pink));
+      border-top: 2px solid var(--primary-pink);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-pink);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .footer-logo span {
+      color: var(--dark-pink);
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--text-dark);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* ──────────── RESPONSIVE ──────────── */
+    @media (max-width: 768px) {
+      .products {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 16px 60px;
+      }
+
+      .section-head {
+        padding: 40px 16px 30px;
+      }
+
+      .logo-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-title {
+        font-size: 18px;
+      }
+
+      .price-new {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products {
+        padding: 0 12px 50px;
+      }
+
+      header {
+        padding: 30px 16px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+      }
+
+      .logo-text {
+        font-size: 24px;
+      }
+
+      .section-head h2 {
+        font-size: 20px;
+      }
+
+      .card-body {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LANGUAGE BAR -->
+  <div class="lang-bar">
+    <span class="lang-label" id="lang-label">اللغة:</span>
+    <button class="lang-btn active" onclick="setLang('ar')">🇸🇦 العربية</button>
+    <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+    <button class="lang-btn" onclick="setLang('fr')">🇫🇷 Français</button>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <div class="logo">✨</div>
+      <div>
+        <div class="logo-text">Glow<span>Up</span></div>
+      </div>
+    </div>
+    <div class="tagline" data-i18n="tagline">متجر الجمال الأنثوي</div>
+    <div class="hero-message" data-i18n="hero">أفضل منتجات الجمال بأسعار لا تصدق</div>
+    <button class="cta-button-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" data-i18n="browse">تصفح المنتجات</button>
+  </header>
+
+  <!-- SECTION HEAD -->
+  <div class="section-head">
+    <p data-i18n="trending">🔥 الأكثر مبيعاً</p>
+    <h2 data-i18n="section-title">منتجاتنا المميزة</h2>
+    <div class="divider">
+      <div class="divider-diamond"></div>
+    </div>
+  </div>
+
+  <!-- TREND TAGS -->
+  <div class="trend-tags">
+    <span class="trend-tag active" data-i18n="tag1">💕 أكثر شهرة</span>
+    <span class="trend-tag" data-i18n="tag2">⭐ جديد</span>
+    <span class="trend-tag" data-i18n="tag3">✨ عناية بالبشرة</span>
+    <span class="trend-tag" data-i18n="tag4">💄 ماكياج</span>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products" id="products">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1617634924702-92f37fc3371d?w=600&q=80" alt="Product" loading="lazy"/>
+        <span class="badge" data-i18n="badge1">🔥 الأكثر طلباً</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category" data-i18n="cat1">عناية الشفاه</div>
+        <div class="card-title" data-i18n="title1">غلوس تضخيم الشفاه</div>
+        <div class="card-desc" data-i18n="desc1">تركيبة متطورة تضخم الشفاه وترطبها بعمق لإطلالة ممتلئة وناعمة طول اليوم.</div>
+        <div class="pricing">
+          <span class="price-old">$45</span>
+          <span class="price-new">$22.99</span>
+          <span class="discount-tag" data-i18n="save1">وفري 49%</span>
+        </div>
+        <button class="btn-cta" onclick="addToCart('غلوس تضخيم الشفاه', 22.99)" data-i18n="add-cart">أضفه للسلة</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1631730486784-74757d38e27f?w=600&q=80" alt="Product" loading="lazy"/>
+        <span class="badge" data-i18n="badge2">⭐ جديد</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category" data-i18n="cat2">سيروم البشرة</div>
+        <div class="card-title" data-i18n="title2">سيروم الإشراق الزجاجي</div>
+        <div class="card-desc" data-i18n="desc2">مزيج فيتامين C بتركيز 20% يوحد لون البشرة ويمنحها إشراقاً طبيعياً وصحياً في أسبوع.</div>
+        <div class="pricing">
+          <span class="price-old">$60</span>
+          <span class="price-new">$28.99</span>
+          <span class="discount-tag" data-i18n="save2">وفري 52%</span>
+        </div>
+        <button class="btn-cta" onclick="addToCart('سيروم الإشراق الزجاجي', 28.99)" data-i18n="add-cart">أضفه للسلة</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&q=80" alt="Product" loading="lazy"/>
+        <span class="badge" data-i18n="badge3">💕 الاختيار الأول</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category" data-i18n="cat3">حواجب وعيون</div>
+        <div class="card-title" data-i18n="title3">طقم حواجب احترافي</div>
+        <div class="card-desc" data-i18n="desc3">طقم متكامل لرفع الحواجب بنتيجة احترافية تدوم 6-8 أسابيع مع نتائج مذهلة.</div>
+        <div class="pricing">
+          <span class="price-old">$52</span>
+          <span class="price-new">$25.99</span>
+          <span class="discount-tag" data-i18n="save3">وفري 50%</span>
+        </div>
+        <button class="btn-cta" onclick="addToCart('طقم حواجب احترافي', 25.99)" data-i18n="add-cart">أضفه للسلة</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Glow<span>Up</span> ✨</div>
+    <p data-i18n="footer">© 2026 متجر جلو أب | نحن نوفر أفضل منتجات الجمال بأسعار لا تصدق</p>
+  </footer>
+
+  <script>
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        'lang-label': 'اللغة:',
+        'tagline': 'متجر الجمال الأنثوي',
+        'hero': 'أفضل منتجات الجمال بأسعار لا تصدق',
+        'browse': 'تصفح المنتجات',
+        'trending': '🔥 الأكثر مبيعاً',
+        'section-title': 'منتجاتنا المميزة',
+        'tag1': '💕 أكثر شهرة',
+        'tag2': '⭐ جديد',
+        'tag3': '✨ عناية بالبشرة',
+        'tag4': '💄 ماكياج',
+        'badge1': '🔥 الأكثر طلباً',
+        'cat1': 'عناية الشفاه',
+        'title1': 'غلوس تضخيم الشفاه',
+        'desc1': 'تركيبة متطورة تضخم الشفاه وترطبها بعمق لإطلالة ممتلئة وناعمة طول اليوم.',
+        'save1': 'وفري 49%',
+        'badge2': '⭐ جديد',
+        'cat2': 'سيروم البشرة',
+        'title2': 'سيروم الإشراق الزجاجي',
+        'desc2': 'مزيج فيتامين C بتركيز 20% يوحد لون البشرة ويمنحها إشراقاً طبيعياً وصحياً في أسبوع.',
+        'save2': 'وفري 52%',
+        'badge3': '💕 الاختيار الأول',
+        'cat3': 'حواجب وعيون',
+        'title3': 'طقم حواجب احترافي',
+        'desc3': 'طقم متكامل لرفع الحواجب بنتيجة احترافية تدوم 6-8 أسابيع مع نتائج مذهلة.',
+        'save3': 'وفري 50%',
+        'add-cart': 'أضفه للسلة',
+        'footer': '© 2026 متجر جلو أب | نحن نوفر أفضل منتجات الجمال بأسعار لا تصدق'
+      },
+      en: {
+        dir: 'ltr',
+        'lang-label': 'Language:',
+        'tagline': 'The Feminine Beauty Shop',
+        'hero': 'Best Beauty Products at Unbeatable Prices',
+        'browse': 'Browse Products',
+        'trending': '🔥 Best Sellers',
+        'section-title': 'Our Featured Products',
+        'tag1': '💕 Most Popular',
+        'tag2': '⭐ New',
+        'tag3': '✨ Skincare',
+        'tag4': '💄 Makeup',
+        'badge1': '🔥 Most Requested',
+        'cat1': 'Lip Care',
+        'title1': 'Lip Plumping Gloss',
+        'desc1': 'Advanced formula that plumps and deeply hydrates your lips for a full, smooth look all day long.',
+        'save1': 'Save 49%',
+        'badge2': '⭐ New',
+        'cat2': 'Serums',
+        'title2': 'Glass Skin Glow Serum',
+        'desc2': '20% Vitamin C blend that evens skin tone and gives you a natural, healthy glow in just one week.',
+        'save2': 'Save 52%',
+        'badge3': '💕 Top Choice',
+        'cat3': 'Brows & Eyes',
+        'title3': 'Professional Brow Kit',
+        'desc3': 'Complete kit for professional brow lifting with amazing results lasting 6-8 weeks.',
+        'save3': 'Save 50%',
+        'add-cart': 'Add to Cart',
+        'footer': '© 2026 GlowUp Shop | We provide the best beauty products at unbeatable prices'
+      },
+      fr: {
+        dir: 'ltr',
+        'lang-label': 'Langue :',
+        'tagline': 'La Boutique de Beauté Féminine',
+        'hero': 'Les Meilleurs Produits de Beauté à des Prix Imbattables',
+        'browse': 'Parcourir les Produits',
+        'trending': '🔥 Meilleures Ventes',
+        'section-title': 'Nos Produits en Vedette',
+        'tag1': '💕 Plus Populaire',
+        'tag2': '⭐ Nouveau',
+        'tag3': '✨ Soins de la Peau',
+        'tag4': '💄 Maquillage',
+        'badge1': '🔥 Le Plus Demandé',
+        'cat1': 'Soin des Lèvres',
+        'title1': 'Gloss Repulpant Lèvres',
+        'desc1': 'Formule avancée qui repulpe et hydrate profondément vos lèvres pour un look complet et lisse toute la journée.',
+        'save1': 'Économiser 49%',
+        'badge2': '⭐ Nouveau',
+        'cat2': 'Sérums',
+        'title2': 'Sérum Éclat Glass Skin',
+        'desc2': 'Mélange de 20% de Vitamine C qui unifie le teint et vous donne un éclat naturel et sain en une semaine.',
+        'save2': 'Économiser 52%',
+        'badge3': '💕 Meilleur Choix',
+        'cat3': 'Sourcils & Yeux',
+        'title3': 'Kit Professionnel Sourcils',
+        'desc3': 'Kit complet pour le laminage professionnel des sourcils avec des résultats incroyables pendant 6-8 semaines.',
+        'save3': 'Économiser 50%',
+        'add-cart': 'Ajouter au Panier',
+        'footer': '© 2026 GlowUp Shop | Nous proposons les meilleurs produits de beauté à des prix imbattables'
+      }
+    };
+
+    function setLang(lang) {
+      const t = i18n[lang];
+      const html = document.documentElement;
+
+      html.setAttribute('lang', lang);
+      html.setAttribute('dir', t.dir);
+
+      // Update all data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      // Update lang label
+      document.getElementById('lang-label').textContent = t['lang-label'];
+
+      // Toggle active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const btnLang = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+        btn.classList.toggle('active', btnLang === lang);
+      });
+
+      // Update body direction
+      document.body.style.direction = t.dir;
+    }
+
+    function addToCart(productName, price) {
+      alert(`✨ تمت إضافة ${productName} للسلة\nالسعر: $${price.toFixed(2)}\n\n📱 يرجى التواصل للطلب`);
+    }
+
+    // Boot with Arabic
+    setLang('ar');
+  </script>
+
+</body>
+</html>
